@@ -48,11 +48,17 @@ npm run preview
 src/
   ├── components/
   │   ├── Hero.jsx
+  │   ├── Hero.css
   │   ├── Perspectives.jsx
+  │   ├── Perspectives.css
   │   ├── PainPoints.jsx
+  │   ├── PainPoints.css
   │   ├── DataInsights.jsx
+  │   ├── DataInsights.css
   │   ├── Pricing.jsx
-  │   └── Footer.jsx
+  │   ├── Pricing.css
+  │   ├── Footer.jsx
+  │   └── Footer.css
   ├── App.jsx
   ├── App.css
   ├── main.jsx

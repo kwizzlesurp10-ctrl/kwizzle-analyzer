@@ -13,10 +13,18 @@ function App() {
   return (
     <div className="App">
       <Hero />
-      <Perspectives />
-      <PainPoints />
-      <DataInsights />
-      <Pricing selectedTier={selectedTier} setSelectedTier={setSelectedTier} />
+      <section id="perspectives">
+        <Perspectives />
+      </section>
+      <section id="pain-points">
+        <PainPoints />
+      </section>
+      <section id="insights">
+        <DataInsights />
+      </section>
+      <section id="pricing">
+        <Pricing selectedTier={selectedTier} setSelectedTier={setSelectedTier} />
+      </section>
       <Footer />
     </div>
   )

@@ -1,133 +1,575 @@
 .pricing {
-  padding: 80px 20px;
-  background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+  padding: 100px 20px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+  position: relative;
+  overflow: hidden;
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 0.8s ease-out;
 }
 
-.pricing-subtitle {
-  text-align: center;
-  font-size: 1.2rem;
-  color: #666;
-  margin-bottom: 50px;
+.pricing.visible {
+  opacity: 1;
+  transform: translateY(0);
 }
 
-.pricing-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-  gap: 30px;
+.pricing::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="10" cy="10" r="1" fill="rgba(255,255,255,0.05)"/><circle cx="90" cy="90" r="0.8" fill="rgba(255,255,255,0.05)"/><circle cx="50" cy="20" r="0.6" fill="rgba(255,255,255,0.05)"/></svg>');
+  opacity: 0.3;
+}
+
+.container {
+  position: relative;
+  z-index: 2;
   max-width: 1200px;
   margin: 0 auto;
 }
 
-.pricing-card {
-  background: white;
-  padding: 40px 30px;
+.section-header {
+  text-align: center;
+  margin-bottom: 60px;
+}
+
+.section-title {
+  font-size: 2.8rem;
+  font-weight: 700;
+  margin-bottom: 15px;
+  background: linear-gradient(135deg, #ffffff, #f0f0f0);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.pricing-subtitle {
+  font-size: 1.2rem;
+  color: rgba(255, 255, 255, 0.9);
+  max-width: 600px;
+  margin: 0 auto 40px;
+  line-height: 1.6;
+}
+
+.billing-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  border-radius: 50px;
+  padding: 8px;
+  margin: 0 auto 60px;
+  max-width: 400px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.billing-option {
+  flex: 1;
+  text-align: center;
+  padding: 12px 20px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.7);
+  position: relative;
+}
+
+.billing-option.active {
+  color: white;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 25px;
+}
+
+.savings-badge {
+  display: block;
+  font-size: 0.7rem;
+  background: #4CAF50;
+  color: white;
+  padding: 2px 6px;
+  border-radius: 10px;
+  margin-top: 4px;
+  font-weight: 700;
+}
+
+.toggle-switch {
+  width: 50px;
+  height: 30px;
+  background: rgba(255, 255, 255, 0.2);
   border-radius: 15px;
-  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  margin: 0 10px;
   position: relative;
   cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.toggle-slider {
+  width: 22px;
+  height: 22px;
+  background: white;
+  border-radius: 50%;
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  transition: transform 0.3s ease;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.toggle-slider.yearly {
+  transform: translateX(20px);
+}
+
+.pricing-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+  gap: 30px;
+  margin-bottom: 80px;
+}
+
+.pricing-card {
+  background: white;
+  padding: 50px 35px;
+  border-radius: 25px;
+  box-shadow: 0 15px 50px rgba(0, 0, 0, 0.15);
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  position: relative;
+  cursor: pointer;
+  overflow: hidden;
+  border: 3px solid transparent;
+  opacity: 0;
+  transform: translateY(30px);
+  animation: fadeInUp 0.8s ease-out forwards;
 }
 
 .pricing-card:hover {
-  transform: translateY(-10px);
-  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+  transform: translateY(-15px) scale(1.02);
+  box-shadow: 0 25px 70px rgba(0, 0, 0, 0.2);
+}
+
+.pricing-card.hovered {
+  transform: translateY(-15px) scale(1.02);
+  box-shadow: 0 25px 70px rgba(0, 0, 0, 0.2);
 }
 
 .pricing-card.popular {
-  border: 3px solid #667eea;
+  border-color: var(--card-color);
   transform: scale(1.05);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
 }
 
 .pricing-card.popular:hover {
-  transform: scale(1.08) translateY(-5px);
+  transform: scale(1.08) translateY(-10px);
 }
 
 .popular-badge {
   position: absolute;
-  top: -15px;
+  top: -18px;
   left: 50%;
   transform: translateX(-50%);
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background: linear-gradient(135deg, var(--card-color), #ffd700);
   color: white;
-  padding: 8px 20px;
-  border-radius: 20px;
+  padding: 10px 25px;
+  border-radius: 25px;
   font-size: 0.9rem;
-  font-weight: 600;
+  font-weight: 700;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+  z-index: 3;
 }
 
-.tier-name {
-  font-size: 1.8rem;
-  margin-bottom: 20px;
-  color: #333;
-  text-align: center;
+.star {
+  margin-right: 5px;
 }
 
-.price {
+.card-header {
   text-align: center;
   margin-bottom: 30px;
 }
 
-.price-amount {
-  font-size: 3rem;
+.tier-name {
+  font-size: 2rem;
   font-weight: 700;
-  color: #667eea;
+  margin-bottom: 8px;
+  color: #333;
+}
+
+.tier-tagline {
+  color: #666;
+  font-size: 0.95rem;
+  margin: 0;
+}
+
+.price-section {
+  text-align: center;
+  margin-bottom: 35px;
+}
+
+.price {
+  margin-bottom: 10px;
+}
+
+.price-amount {
+  font-size: 3.5rem;
+  font-weight: 800;
+  color: var(--card-color);
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
 }
 
 .price-period {
-  font-size: 1rem;
+  font-size: 1.2rem;
   color: #666;
-  margin-left: 5px;
+  font-weight: 500;
+}
+
+.yearly-savings {
+  font-size: 0.9rem;
+  color: #4CAF50;
+  font-weight: 600;
+  background: rgba(76, 175, 80, 0.1);
+  padding: 4px 12px;
+  border-radius: 15px;
+  display: inline-block;
+  margin-top: 8px;
+}
+
+.features-section {
+  margin-bottom: 40px;
 }
 
 .features-list {
   list-style: none;
-  margin-bottom: 30px;
+  padding: 0;
+  margin: 0;
 }
 
 .feature-item {
-  padding: 12px 0;
-  border-bottom: 1px solid #eee;
   display: flex;
   align-items: center;
-  gap: 10px;
-  color: #666;
+  padding: 10px 0;
+  border-bottom: 1px solid #f5f5f5;
+  transition: all 0.3s ease;
 }
 
 .feature-item:last-child {
   border-bottom: none;
 }
 
-.checkmark {
-  color: #4caf50;
+.feature-item:hover {
+  background: rgba(0, 0, 0, 0.02);
+  padding-left: 10px;
+  margin-left: -10px;
+  margin-right: -10px;
+  border-radius: 8px;
+}
+
+.feature-item.included {
+  color: #333;
+}
+
+.feature-item.excluded {
+  color: #999;
+  opacity: 0.6;
+}
+
+.feature-check {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.9rem;
   font-weight: 700;
-  font-size: 1.2rem;
+  margin-right: 15px;
+  flex-shrink: 0;
+}
+
+.checkmark {
+  background: #4CAF50;
+  color: white;
+}
+
+.cross {
+  background: #f44336;
+  color: white;
+}
+
+.feature-text {
+  flex: 1;
+  font-size: 0.95rem;
+  line-height: 1.4;
+}
+
+.card-actions {
+  margin-top: 40px;
 }
 
 .select-button {
   width: 100%;
-  padding: 15px;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-  color: white;
+  padding: 18px 30px;
   border: none;
-  border-radius: 8px;
+  border-radius: 15px;
   font-size: 1.1rem;
-  font-weight: 600;
+  font-weight: 700;
   cursor: pointer;
   transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+  color: white;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+}
+
+.select-button::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  transition: left 0.5s;
+}
+
+.select-button:hover::before {
+  left: 100%;
 }
 
 .select-button:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+  transform: translateY(-3px);
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.3);
+}
+
+.select-button.selected {
+  background: #4CAF50 !important;
+  cursor: default;
+}
+
+.check-icon {
+  margin-right: 8px;
+  font-weight: 700;
+}
+
+.card-glow {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  z-index: -1;
+}
+
+.pricing-card:hover .card-glow,
+.pricing-card.hovered .card-glow {
+  opacity: 0.1;
+}
+
+.pricing-guarantee {
+  margin-bottom: 80px;
+}
+
+.guarantee-card {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  border-radius: 20px;
+  padding: 40px;
+  text-align: center;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+.guarantee-icon {
+  font-size: 3rem;
+  margin-bottom: 20px;
+  display: block;
+}
+
+.guarantee-card h3 {
+  font-size: 1.8rem;
+  margin-bottom: 15px;
+  color: #333;
+}
+
+.guarantee-card p {
+  color: #666;
+  font-size: 1.1rem;
+  line-height: 1.6;
+  margin-bottom: 25px;
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.guarantee-features {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+}
+
+.guarantee-feature {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #555;
+  font-weight: 500;
+}
+
+.guarantee-check {
+  color: #4CAF50;
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+.pricing-faq {
+  text-align: center;
+}
+
+.pricing-faq h3 {
+  font-size: 2rem;
+  color: white;
+  margin-bottom: 40px;
+  font-weight: 600;
+}
+
+.faq-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 30px;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.faq-item {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  border-radius: 15px;
+  padding: 30px 25px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  text-align: left;
+}
+
+.faq-item h4 {
+  color: white;
+  font-size: 1.2rem;
+  margin-bottom: 15px;
+  font-weight: 600;
+}
+
+.faq-item p {
+  color: rgba(255, 255, 255, 0.9);
+  line-height: 1.6;
+  margin: 0;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 1024px) {
+  .pricing-grid {
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  }
+
+  .guarantee-features {
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .faq-grid {
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  }
 }
 
 @media (max-width: 768px) {
+  .pricing {
+    padding: 60px 20px;
+  }
+
+  .section-title {
+    font-size: 2.2rem;
+  }
+
+  .section-subtitle {
+    font-size: 1rem;
+  }
+
+  .billing-toggle {
+    max-width: 350px;
+  }
+
+  .billing-option {
+    padding: 10px 15px;
+    font-size: 0.9rem;
+  }
+
   .pricing-grid {
     grid-template-columns: 1fr;
+    gap: 20px;
   }
-  
+
+  .pricing-card {
+    padding: 35px 25px;
+  }
+
   .pricing-card.popular {
     transform: scale(1);
+  }
+
+  .tier-name {
+    font-size: 1.6rem;
+  }
+
+  .price-amount {
+    font-size: 2.8rem;
+  }
+
+  .guarantee-card {
+    padding: 25px 20px;
+  }
+
+  .guarantee-card h3 {
+    font-size: 1.4rem;
+  }
+
+  .faq-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .faq-item {
+    padding: 20px 15px;
+  }
+}
+
+@media (max-width: 480px) {
+  .section-title {
+    font-size: 1.8rem;
+  }
+
+  .pricing-card {
+    padding: 25px 20px;
+  }
+
+  .tier-name {
+    font-size: 1.4rem;
+  }
+
+  .price-amount {
+    font-size: 2.2rem;
+  }
+
+  .features-list {
+    font-size: 0.9rem;
   }
 }
 

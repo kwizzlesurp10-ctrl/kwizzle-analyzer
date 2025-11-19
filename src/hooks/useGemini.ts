@@ -1,5 +1,6 @@
 import { trpc } from '@/lib/trpc'
-import type { Perspective } from '@/server/services/gemini'
+
+export type Perspective = 'founder' | 'investor' | 'customer' | 'ai'
 
 /**
  * React hook for Gemini AI co-pilot functionality

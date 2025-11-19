@@ -6,15 +6,13 @@ import {
   Lightbulb, 
   TrendingUp, 
   AlertCircle, 
-  X, 
-  Maximize2,
   Minimize2,
   Zap,
-  BarChart3,
-  RefreshCw
+  BarChart3
 } from 'lucide-react'
 import { useGemini } from '@/hooks/useGemini'
-import type { Perspective } from '@/server/services/gemini'
+
+export type Perspective = 'founder' | 'investor' | 'customer' | 'ai'
 
 interface AICoPilotProps {
   strategyContent: string
@@ -48,7 +46,7 @@ export default function AICoPilot({
   const [recommendations, setRecommendations] = useState<any[]>([])
   const [activeTab, setActiveTab] = useState<'suggestions' | 'analysis' | 'recommendations'>('suggestions')
   const [error, setError] = useState<string | null>(null)
-  const debounceTimer = useRef<NodeJS.Timeout>()
+  const debounceTimer = useRef<NodeJS.Timeout | undefined>(undefined)
 
   // Debounced auto-suggestions
   useEffect(() => {
@@ -60,7 +58,8 @@ export default function AICoPilot({
       debounceTimer.current = setTimeout(async () => {
         try {
           setError(null)
-          const newSuggestions = await getSuggestions(strategyContent)
+          const result = await getSuggestions(strategyContent)
+          const newSuggestions = Array.isArray(result) ? result : []
           setSuggestions(newSuggestions)
           if (newSuggestions.length > 0 && !isExpanded) {
             setActiveTab('suggestions')

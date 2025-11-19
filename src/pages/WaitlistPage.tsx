@@ -11,10 +11,10 @@ export default function WaitlistPage() {
   const [copied, setCopied] = useState(false)
 
   const joinWaitlist = trpc.waitlist.join.useMutation()
-  const checkPosition = trpc.waitlist.checkPosition.useQuery(
-    { email },
-    { enabled: false }
-  )
+  // const checkPosition = trpc.waitlist.checkPosition.useQuery(
+  //   { email },
+  //   { enabled: false }
+  // )
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()

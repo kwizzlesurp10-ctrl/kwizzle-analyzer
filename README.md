@@ -33,6 +33,12 @@ A comprehensive React + Vite web application for analyzing startup marketing str
 - Beautiful gradient backgrounds and smooth animations
 - Intuitive user interface with clear visual hierarchy
 
+### 🤖 AI-Powered Analysis (MCP Integration)
+- **Gemini MCP Server** - Integrated with Cursor IDE for AI-assisted strategy analysis
+- **6 MCP Tools** - Analyze, compare, validate, and improve strategies using AI
+- **Real-time Suggestions** - Get intelligent recommendations as you build strategies
+- See [MCP-INTEGRATION-STATUS.md](./MCP-INTEGRATION-STATUS.md) for details
+
 ## 🛠️ Tech Stack
 
 ### Frontend
@@ -45,6 +51,7 @@ A comprehensive React + Vite web application for analyzing startup marketing str
 - **ESLint** - Code linting and quality assurance
 - **Vite Plugins** - Optimized build process
 - **TypeScript Support** - Type definitions for better development experience
+- **MCP Server** - Model Context Protocol integration for AI tools
 
 ## 🚀 Getting Started
 
@@ -66,13 +73,34 @@ A comprehensive React + Vite web application for analyzing startup marketing str
    npm install
    ```
 
-3. **Start the development server**
+3. **Set up environment variables** (optional, for MCP features)
+   ```bash
+   # Set your Gemini API key for AI features
+   export GEMINI_API_KEY=your_api_key_here  # Linux/Mac
+   $env:GEMINI_API_KEY="your_api_key_here"  # PowerShell
+   ```
+
+4. **Start the development server**
    ```bash
    npm run dev
    ```
 
-4. **Open your browser**
+5. **Open your browser**
    Navigate to `http://localhost:5173` to view the application.
+
+### MCP Server Integration (Cursor IDE)
+
+The project includes a Gemini MCP server for AI-powered strategy analysis in Cursor IDE:
+
+```bash
+# Verify MCP integration
+npm run mcp:verify
+
+# Test MCP server
+npm run mcp:test
+```
+
+See [CURSOR-MCP-INTEGRATION.md](./CURSOR-MCP-INTEGRATION.md) for full setup instructions.
 
 ### Build for Production
 

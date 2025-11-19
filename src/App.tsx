@@ -1,4 +1,3 @@
-import { useState } from 'react'
 import { BrowserRouter, Routes, Route } from 'react-router-dom'
 import { useUser } from '@clerk/clerk-react'
 import { Toaster } from '@/components/ui/toaster'

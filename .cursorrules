@@ -3,7 +3,7 @@
     {
       "name": "Vibe Check",
       "description": "Ensure all components have a 'vibe' prop.",
-      "pattern": "const \\w+ = \\(\\) => \\{",
+      "pattern": "const (\\w+) = \\(\\) => \\{",
       "remedy": "const ${1} = ({ vibe }: { vibe: string }) => {",
       "language": "typescript"
     },

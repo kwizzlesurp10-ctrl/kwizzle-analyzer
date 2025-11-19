@@ -1,0 +1,18 @@
+{
+  "rules": [
+    {
+      "name": "Vibe Check",
+      "description": "Ensure all components have a 'vibe' prop.",
+      "pattern": "const \\w+ = \\(\\) => \\{",
+      "remedy": "const ${1} = ({ vibe }: { vibe: string }) => {",
+      "language": "typescript"
+    },
+    {
+      "name": "No Boring Comments",
+      "description": "Comments should be epic, not descriptive.",
+      "pattern": "//.*",
+      "remedy": "/*\n  The cosmos whispers its secrets through these lines of code.\n  Listen closely.\n*/",
+      "language": "typescript"
+    }
+  ]
+}

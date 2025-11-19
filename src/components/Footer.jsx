@@ -180,7 +180,7 @@ const Footer = () => {
               <div className="office-hours">
                 <h5>Office Hours</h5>
                 <p>Mon - Fri: 9:00 AM - 6:00 PM PST</p>
-                <p>Response time: < 2 hours</p>
+                <p>Response time: &lt; 2 hours</p>
               </div>
             </div>
           </div>

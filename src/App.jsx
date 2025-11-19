@@ -1,34 +1,57 @@
-import React, { useState } from 'react'
-import './App.css'
-import Hero from './components/Hero'
-import Perspectives from './components/Perspectives'
-import PainPoints from './components/PainPoints'
-import DataInsights from './components/DataInsights'
-import Pricing from './components/Pricing'
-import Footer from './components/Footer'
+import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import { ClerkProvider, SignedIn, SignedOut, SignIn, SignUp } from '@clerk/clerk-react';
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import { trpc } from './lib/trpc';
+import { httpBatchLink } from '@trpc/client';
+import { useState } from 'react';
+
+import IndexPage from './pages';
+import DashboardPage from './pages/dashboard';
+import PricingPage from './pages/pricing';
+
+const clerkPubKey = import.meta.env.VITE_CLERK_PUBLISHABLE_KEY;
 
 function App() {
-  const [selectedTier, setSelectedTier] = useState(null)
+  const [queryClient] = useState(() => new QueryClient());
+  const [trpcClient] = useState(() =>
+    trpc.createClient({
+      links: [
+        httpBatchLink({
+          url: '/api/trpc',
+        }),
+      ],
+    })
+  );
 
   return (
-    <div className="App">
-      <Hero />
-      <section id="perspectives">
-        <Perspectives />
-      </section>
-      <section id="pain-points">
-        <PainPoints />
-      </section>
-      <section id="insights">
-        <DataInsights />
-      </section>
-      <section id="pricing">
-        <Pricing selectedTier={selectedTier} setSelectedTier={setSelectedTier} />
-      </section>
-      <Footer />
-    </div>
-  )
+    <ClerkProvider publishableKey={clerkPubKey}>
+      <trpc.Provider client={trpcClient} queryClient={queryClient}>
+        <QueryClientProvider client={queryClient}>
+          <Router>
+            <Routes>
+              <Route path="/" element={<IndexPage />} />
+              <Route path="/pricing" element={<PricingPage />} />
+              <Route path="/sign-in/*" element={<SignIn routing="path" path="/sign-in" />} />
+              <Route path="/sign-up/*" element={<SignUp routing="path" path="/sign-up" />} />
+              <Route
+                path="/dashboard"
+                element={
+                  <>
+                    <SignedIn>
+                      <DashboardPage />
+                    </SignedIn>
+                    <SignedOut>
+                      <SignIn />
+                    </SignedOut>
+                  </>
+                }
+              />
+            </Routes>
+          </Router>
+        </QueryClientProvider>
+      </trpc.Provider>
+    </ClerkProvider>
+  );
 }
 
-export default App
-
+export default App;

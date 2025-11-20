@@ -19,7 +19,7 @@
   },
   "dependencies": {
     "@clerk/clerk-react": "^5.0.0",
-    "@clerk/clerk-sdk-node": "^4.13.23",
+    "@clerk/clerk-sdk-node": "^5.1.6",
     "@google/generative-ai": "^0.21.0",
     "@libsql/client": "^0.15.0",
     "@modelcontextprotocol/sdk": "^1.22.0",
